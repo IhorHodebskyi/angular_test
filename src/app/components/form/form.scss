@@ -1,0 +1,106 @@
+@use '@angular/material' as mat;
+
+// Customize the entire app. Change :root to your selector if you want to scope the styles.
+:root {
+  @include mat.datepicker-overrides(
+    (
+      calendar-body-label-text-color: orange,
+      calendar-container-background-color: red,
+    )
+  );
+}
+
+.engineer-form {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+}
+.mat-card {
+  padding: 24px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+
+  .half-width {
+    flex: 1;
+  }
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.hobbies-section {
+  margin-top: 24px;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 16px;
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h3 {
+      margin: 0;
+      color: rgba(0, 0, 0, 0.87);
+    }
+  }
+
+  .array-error {
+    margin-bottom: 16px;
+    font-size: 12px;
+  }
+
+  .hobby-item {
+    margin-bottom: 16px;
+    padding: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+
+    .hobby-content {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+
+      .hobby-field {
+        flex: 1;
+      }
+
+      .remove-button {
+        margin-top: 8px;
+      }
+    }
+  }
+}
+
+.mat-card-actions {
+  padding: 16px 0 0 0;
+  margin-bottom: 0;
+}
+
+mat-form-field {
+  margin-bottom: 8px;
+}
+
+mat-progress-spinner {
+  margin-left: 8px;
+}
+
+@media (max-width: 768px) {
+  .engineer-form {
+    padding: 10px;
+
+    .form-row {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .hobby-content {
+      flex-direction: column;
+    }
+  }
+}

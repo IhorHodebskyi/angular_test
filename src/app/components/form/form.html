@@ -1,0 +1,156 @@
+<form [formGroup]="engineerForm" (ngSubmit)="onSubmit()" class="engineer-form">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Frontend Engineer Application</mat-card-title>
+      <mat-card-subtitle>Please fill in all required fields</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="form-row">
+        <mat-form-field appearance="fill" class="half-width">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName" placeholder="Enter your first name" />
+          <mat-error *ngIf="engineerForm.get('firstName')?.hasError('required')">
+            First name is required
+          </mat-error>
+          <mat-error *ngIf="engineerForm.get('firstName')?.hasError('minlength')">
+            First name must be at least 2 characters long
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="half-width">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lastName" placeholder="Enter your last name" />
+          <mat-error *ngIf="engineerForm.get('lastName')?.hasError('required')">
+            Last name is required
+          </mat-error>
+          <mat-error *ngIf="engineerForm.get('lastName')?.hasError('minlength')">
+            Last name must be at least 2 characters long
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Date of Birth</mat-label>
+        <input
+          matInput
+          [matDatepicker]="picker"
+          formControlName="dateOfBirth"
+          [min]="minDate"
+          [max]="maxDate"
+        />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="engineerForm.get('dateOfBirth')?.hasError('required')">
+          Date of birth is required
+        </mat-error>
+      </mat-form-field>
+
+      <div class="form-row">
+        <mat-form-field appearance="fill" class="half-width">
+          <mat-label>Frontend Technology</mat-label>
+          <mat-select formControlName="framework">
+            <mat-option value="">Select Framework</mat-option>
+            <mat-option *ngFor="let framework of frameworks" [value]="framework.value">
+              {{ framework.viewValue }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="engineerForm.get('framework')?.hasError('required')">
+            Framework selection is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="half-width">
+          <mat-label>Framework Version</mat-label>
+          <mat-select formControlName="frameworkVersion">
+            <mat-option value="">Select Version</mat-option>
+            <mat-option *ngFor="let version of getAvailableVersions()" [value]="version">
+              {{ version }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="engineerForm.get('frameworkVersion')?.hasError('required')">
+            Framework version is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" placeholder="Enter your email" type="email" />
+        <mat-hint>We'll check if this email is available</mat-hint>
+        <mat-error *ngIf="engineerForm.get('email')?.hasError('required')">
+          Email is required
+        </mat-error>
+        <mat-error *ngIf="engineerForm.get('email')?.hasError('email')">
+          Please enter a valid email address
+        </mat-error>
+        <mat-error *ngIf="engineerForm.get('email')?.hasError('emailExists')">
+          This email already exists. Please use a different one.
+        </mat-error>
+        <mat-progress-spinner *ngIf="engineerForm.get('email')?.pending" matSuffix diameter="20">
+        </mat-progress-spinner>
+      </mat-form-field>
+
+      <!-- Hobbies Section -->
+      <div formArrayName="hobbies" class="hobbies-section">
+        <div class="section-header">
+          <h3>Hobbies</h3>
+          <button type="button" mat-raised-button color="primary" (click)="addHobby()">
+            <mat-icon>add</mat-icon>
+            Add Hobby
+          </button>
+        </div>
+
+        <mat-error *ngIf="hobbies.invalid && hobbies.touched" class="array-error">
+          At least one hobby is required
+        </mat-error>
+
+        <div
+          *ngFor="let hobby of hobbies.controls; let i = index"
+          [formGroupName]="i"
+          class="hobby-item"
+        >
+          <div class="hobby-content">
+            <mat-form-field appearance="fill" class="hobby-field">
+              <mat-label>Hobby Name</mat-label>
+              <input matInput formControlName="name" placeholder="e.g., Football" />
+              <mat-error *ngIf="hobby.get('name')?.hasError('required')">
+                Hobby name is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="hobby-field">
+              <mat-label>Duration</mat-label>
+              <input matInput formControlName="duration" placeholder="e.g., 6 months" />
+              <mat-hint>Format: number + unit (e.g., 2 months, 1 year)</mat-hint>
+              <mat-error *ngIf="hobby.get('duration')?.hasError('required')">
+                Duration is required
+              </mat-error>
+              <mat-error *ngIf="hobby.get('duration')?.hasError('pattern')">
+                Please use format like "2 months" or "1 year"
+              </mat-error>
+            </mat-form-field>
+
+            <button
+              type="button"
+              mat-icon-button
+              color="warn"
+              (click)="removeHobby(i)"
+              class="remove-button"
+              [disabled]="hobbies.length <= 1"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button type="button" mat-button (click)="onReset()">Reset</button>
+      <button type="submit" mat-raised-button color="primary" [disabled]="engineerForm.invalid">
+        Submit Application
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</form>
